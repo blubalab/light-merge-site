@@ -28,7 +28,7 @@
 <body>
 
 <h1>Light Merge<br>Privacy Policy</h1>
-<p class="updated">Last updated: December 2, 2026</p>
+<p class="updated">Last updated: December 27, 2026</p>
 
 <p>
 Light Merge ("the Game") is developed by Blubalab ("we", "us", "our"). This policy explains
@@ -44,25 +44,26 @@ progress (coins, unlocked items, best runs, quest progress, settings) is saved
 in a single file on your own device and is never sent to us or to any server we control.
 Uninstalling the Game deletes this data.
 </p>
-<p>
+<p data-platform="android">
 The one exception is the optional gameplay statistics described under GameAnalytics below,
 which are sent only on Android and only if you agree to them.
 </p>
 
 <h2>Permissions the Game requests</h2>
-<p>
+<p data-platform="android">
 On Android, the Game requests the <code>VIBRATE</code> permission, used only to play haptic
 feedback when objects merge. It is not used to collect any information.
 </p>
-<p>
+<p data-platform="ios">
 On iPhone, the Game asks for permission to <strong>add</strong> photos to your library the
 first time you share a run's picture and choose "Save Image". This lets the Game save that
 picture; it cannot see or read the photos you already have. The picture stays on your device
 unless you choose to share it. Haptic feedback on iPhone needs no permission.
 </p>
-<p>
-On iPhone, the Game does not ask for permission to track you (App Tracking Transparency), so
-the advertising identifier (IDFA) is never made available to the Game or to Unity Ads.
+<p data-platform="ios">
+On iPhone, the Game does not track you. It does not ask for permission to track you (App
+Tracking Transparency), so the advertising identifier (IDFA) is never made available to the
+Game or to Unity Ads.
 </p>
 
 <h2>Third-party services</h2>
@@ -73,48 +74,65 @@ such as device identifiers or advertising identifiers as described in those poli
 </p>
 
 <div class="box">
-  <strong>Unity Ads</strong> (rewarded video and, where enabled, other ad formats):
-  used to offer optional rewarded videos (for example, to continue a run or refill a
-  booster) and to show occasional ads between runs. On Android, the Game asks on first launch
-  whether ads may be personalised; you can change your answer at any time in Settings. On
-  iPhone it does not ask, and ads are never personalised. See
-  <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">
-  Unity's Privacy Policy</a>.
-</div>
-
-<div class="box">
-  <strong>Unity IAP</strong>: used to process the optional "Remove Ads" in-app purchase.
-  Payment is handled entirely by the store you installed the Game from: Google Play on Android,
-  or the Apple App Store on iPhone. We never see or store your payment details. See
-  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's
-  Privacy Policy</a> and
-  <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's
-  Privacy Policy</a>.
-</div>
-
-<div class="box">
-  <strong>GameAnalytics</strong> (optional gameplay statistics, Android only): helps us see
-  how the Game is played so we can improve it, for example how long sessions last, whether
-  players come back, how runs end, and which features and ads are used. On Android the Game
-  asks whether you agree on the same screen as the ads question; nothing is sent unless you choose
-  SHARE, and you can change your answer at any time in Settings &gt; Privacy. Choosing
-  DON'T SHARE changes nothing else in the Game.
-  <br><br>
-  If you agree, GameAnalytics receives: a random identifier created for this install (not your
-  name, account, or advertising identifier, which is never used), gameplay events such as runs
-  started and finished with their score, continues, boosters, quests and ads watched, session
-  start and length, and basic device information (device model, operating system version,
-  app version, and language). GameAnalytics may use your IP address to estimate your country.
-  The data is stored and processed by GameAnalytics on our behalf. See
-  <a href="https://gameanalytics.com/privacy" target="_blank" rel="noopener">GameAnalytics'
-  Privacy Policy</a>.
-  <br><br>
-  The iPhone version does not include GameAnalytics and sends no statistics.
-</div>
-
 <p>
-We do not use any advertising-attribution or crash-reporting SDK, and no analytics beyond
-the optional GameAnalytics statistics above. We do not sell any data.
+<strong>Unity Ads</strong> (rewarded video and, where enabled, other ad formats):
+used to offer optional rewarded videos (for example, to continue a run or refill a
+booster) and to show occasional ads between runs. See
+<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity's Privacy Policy</a>.
+</p>
+<p data-platform="android">
+On Android, the Game asks on first launch whether ads may be personalised; you can change your
+answer at any time in Settings.
+</p>
+<p data-platform="ios">
+On iPhone, ads are never personalised.
+</p>
+</div>
+
+<div class="box">
+<p>
+<strong>Unity IAP</strong>: used to process the optional "Remove Ads" in-app purchase.
+Payment is handled entirely by the store you installed the Game from. We never see or store
+your payment details.
+</p>
+<p data-platform="android">
+On Android that store is Google Play. See
+<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+</p>
+<p data-platform="ios">
+On iPhone that store is the Apple App Store. See
+<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.
+</p>
+</div>
+
+<div class="box">
+<p data-platform="android">
+<strong>GameAnalytics</strong> (optional gameplay statistics, Android only): helps us see
+how the Game is played so we can improve it, for example how long sessions last, whether
+players come back, how runs end, and which features and ads are used. On Android the Game
+asks whether you agree on the same screen as the ads question; nothing is sent unless you
+agree, and you can change your answer at any time in Settings &gt; Privacy. Refusing changes
+nothing else in the Game.
+</p>
+<p data-platform="android">
+If you agree, GameAnalytics receives: a random identifier created for this install (not your
+name, account, or advertising identifier, which is never used), gameplay events such as runs
+started and finished with their score, continues, boosters, quests and ads watched, session
+start and length, and basic device information (device model, operating system version,
+app version, and language). GameAnalytics may use your IP address to estimate your country.
+The data is stored and processed by GameAnalytics on our behalf. See
+<a href="https://gameanalytics.com/privacy" target="_blank" rel="noopener">GameAnalytics' Privacy Policy</a>.
+</p>
+<p data-platform="ios">
+The iPhone version contains no analytics service and sends no statistics.
+</p>
+</div>
+
+<p data-platform="android">
+We use no analytics beyond the optional GameAnalytics statistics above.
+</p>
+<p>
+We do not use any advertising-attribution or crash-reporting SDK. We do not sell any data.
 </p>
 
 <h2>Children's privacy</h2>
@@ -129,13 +147,13 @@ features of any kind.
 Because all progress data lives only on your device, you can delete it at any time by
 clearing the app's data or uninstalling the Game. We hold nothing on our side to delete.
 </p>
-<p>
+<p data-platform="android">
 Gameplay statistics, if you agreed to them, are kept by GameAnalytics under its own data
 retention rules. They are tied only to the random identifier described above, which we
-cannot link to you. Choosing DON'T SHARE in Settings stops sending at once; clearing the
-app's data or uninstalling the Game discards that identifier, so anything sent afterwards
-cannot be joined to what was sent before. For any question or request about this data,
-contact us at the address below.
+cannot link to you. Withdrawing your agreement in Settings &gt; Privacy stops sending at once;
+clearing the app's data or uninstalling the Game discards that identifier, so anything sent
+afterwards cannot be joined to what was sent before. For any question or request about this
+data, contact us at the address below.
 </p>
 
 <h2>Changes to this policy</h2>
