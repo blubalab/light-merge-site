@@ -44,13 +44,10 @@
   .shots img { border-radius: 10px; }
   .shots figcaption { margin-top: 14px; font-weight: 600; line-height: 1.4; }
 
-  /* The Mini Sun's yellow */
-  .band { background: #ffc233; color: #17130a; margin-top: 72px; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; padding-block: 72px; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; padding-top: 72px; }
   .features h3 { font-size: 1.45rem; }
-  .features p { margin: 12px 0 0; }
-
-  .foot { margin-top: 0; border-top: 0; }
+  .features img { width: 72px; margin: 0 0 14px -8px; }
+  .features p { color: var(--muted); margin: 12px 0 0; }
 
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 28px 72px; }
@@ -62,8 +59,7 @@
     .chain img { width: calc(58% + var(--n) * 4%); }
     .shots { padding-top: 72px; }
     .shots figure { width: 230px; }
-    .features { grid-template-columns: 1fr; gap: 36px; padding-block: 56px; }
-    .band { margin-top: 48px; }
+    .features { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
   }
 </style>
 </head>
@@ -133,28 +129,32 @@
     <figure><img src="/img/shot-6.webp" width="620" height="980" loading="lazy" alt=""><figcaption>How far can you go?</figcaption></figure>
   </div>
 
-  <div class="band"><div class="wrap features">
+  <div class="wrap features">
     <div>
+      <img src="/img/light-10.webp" width="192" height="192" loading="lazy" alt="">
       <h3>Every merge glows</h3>
       <p>Light, sound, and a satisfying bit of camera shake on every merge. The bigger the
       chain reaction, the bigger the payoff.</p>
     </div>
     <div>
+      <img src="/img/light-7.webp" width="192" height="192" loading="lazy" alt="">
       <h3>A danger line that means it</h3>
       <p>But a merciful continue when you cross it, because losing your whole board over one
       bad drop isn't fun, it's just annoying.</p>
     </div>
     <div>
+      <img src="/img/light-9.webp" width="192" height="192" loading="lazy" alt="">
       <h3>Something to work toward</h3>
       <p>Charge your Energy Core with coins you earn and unlock a brand new Solar System each
       time it's full: a whole new palette, backdrop, and chime for your chain.</p>
     </div>
     <div>
+      <img src="/img/light-8.webp" width="192" height="192" loading="lazy" alt="">
       <h3>Respects your time and wallet</h3>
       <p>Most ads are ones you choose to watch for a reward: a continue, a refill, a doubled
       payout. One simple purchase removes them for good. Everything else is earned by playing.</p>
     </div>
-  </div></div>
+  </div>
 
 </main>
 
