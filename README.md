@@ -5,8 +5,9 @@ The public-facing static site for Light Merge, served by GitHub Pages at
 source repo (`Light-Merge`) stays private, and GitHub Pages' free tier only serves from
 public repos.
 
-Two pages:
-
+- `style.css` and `fonts/` — the look shared with blubalab.com, in this game's colours
+- `img/` — the icon, clip and store screenshots, web-sized from the game repo's `Docs/Marketing`
+  and `Marketing/Captures`; the ten lights are `Assets/Art/Generated/Orb_*`
 - `index.html` — the landing page
 - `privacy/index.html` — the privacy policy (canonical text is authored in the game repo at
   `Docs/Marketing/PrivacyPolicy.html`; copy changes over here when it's updated)

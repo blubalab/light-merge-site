@@ -4,225 +4,161 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Light Merge</title>
+<meta name="description" content="Light Merge is a glowing drop-and-merge puzzler by Blubalab. Drop two of the same light into each other and grow one tiny Spark into a blazing Supernova.">
+<link rel="canonical" href="https://light-merge.blubalab.com/">
 <link rel="icon" href="/img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon.png">
-<meta name="description" content="Light Merge is a glowing drop-and-merge puzzler by Blubalab. Drop two of the same light into each other and grow one tiny Spark into a blazing Supernova.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Light Merge">
+<meta property="og:description" content="Drop, merge, glow: grow one tiny Spark into a blazing Supernova.">
+<meta property="og:url" content="https://light-merge.blubalab.com/">
+<meta property="og:image" content="https://light-merge.blubalab.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0e1f">
+<link rel="stylesheet" href="/style.css">
 <style>
-  :root {
-    --bg: #0e101f;
-    --panel: #161933;
-    --panel-border: #2a2f52;
-    --text: #e7eaf5;
-    --muted: #9aa2c0;
-    --dim: #565e80;
-    --accent: #6fd0ff;
-  }
-  * { box-sizing: border-box; }
-  body {
-    background: url(/img/blubalab/stars.png) 0 0 / 576px 576px repeat, var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    margin: 0;
-    line-height: 1.6;
-  }
-  .wrap {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 24px;
+  :root { --halo: #7a4dff45; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding-block: 40px 104px; }
+  .hero h1 img { width: 500px; }
+  .hero .line { font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.4; max-width: 21em; margin: 28px 0 0; }
+  /* Google's badge PNG carries its own transparent padding */
+  .hero .store { display: inline-block; margin: 20px 0 0 -15px; }
+  .hero .store img { width: 250px; }
+  .hero .note { color: var(--muted); margin: -4px 0 0; }
+
+  .clip {
+    width: min(100%, 320px);
+    justify-self: center;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 6px solid #000;
+    box-shadow: 0 0 0 1px var(--line), 0 0 110px 10px var(--halo);
   }
 
-  /* Hero */
-  header {
-    text-align: center;
-    padding: 40px 24px 40px;
-  }
-  header img {
-    width: 100%;
-    max-width: 520px;
-    height: auto;
-    /* fade the logo's own dark backdrop into the starfield */
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent);
-    mask-composite: intersect;
-  }
-  .tagline {
-    color: var(--text);
-    font-size: 1.15rem;
-    max-width: 480px;
-    margin: 0.6em auto 0;
-  }
-  .store {
-    display: inline-block;
-    margin-top: 1.4em;
-  }
-  /* Google's badge PNG carries its own transparent padding, so the visible
-     button is a little smaller than this box. */
-  .store img {
-    width: 230px;
-    max-width: 100%;
-    height: auto;
-  }
-  .status {
-    color: var(--dim);
-    font-size: 0.85rem;
-    margin: 0.2em 0 0;
-    letter-spacing: 0.02em;
-  }
+  h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); }
+  .chain p { color: var(--muted); font-size: 1.15rem; max-width: 36em; margin: 18px 0 0; }
+  .chain ol { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; gap: 28px 6px; }
+  .chain li { text-align: center; color: var(--muted); font-size: 0.88rem; }
+  .chain img { width: calc(46% + var(--n) * 5.4%); margin: 0 auto 10px; }
 
-  /* Intro */
-  .intro {
-    text-align: center;
-    color: var(--muted);
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 0 24px 48px;
-  }
-  .intro strong { color: var(--text); }
+  .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding: 104px max(24px, calc((100vw - 1072px) / 2)) 24px; scrollbar-color: var(--line) transparent; }
+  .shots img { width: 270px; flex: none; border-radius: 24px; scroll-snap-align: center; }
 
-  /* Gallery */
-  .gallery {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 4px 24px 56px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  .gallery img {
-    scroll-snap-align: center;
-    height: 380px;
-    width: auto;
-    border-radius: 16px;
-    border: 1px solid var(--panel-border);
-    flex: 0 0 auto;
-  }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; padding-top: 80px; }
+  .features h3 { font-size: 1.45rem; }
+  .features p { color: var(--muted); margin: 12px 0 0; }
 
-  /* Features */
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    padding-bottom: 56px;
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 28px 72px; }
+    .hero > div:first-child { text-align: center; }
+    .hero h1 img { margin: 0 auto; }
+    .hero .line { margin: 20px auto 0; }
+    .hero .store { margin: 12px 0 0; }
+    .chain ol { grid-template-columns: repeat(5, 1fr); }
+    .chain img { width: calc(58% + var(--n) * 4%); }
+    .shots { padding-top: 72px; }
+    .shots img { width: 230px; }
+    .features { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
   }
-  .feature {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 12px;
-    padding: 20px 22px;
-  }
-  .feature h3 {
-    color: var(--accent);
-    font-size: 1rem;
-    margin: 0 0 0.5em;
-  }
-  .feature p {
-    color: var(--muted);
-    font-size: 0.92rem;
-    margin: 0;
-  }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 24px 24px 56px;
-    color: var(--dim);
-    font-size: 0.85rem;
-  }
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  footer a:hover { text-decoration: underline; }
-  footer .maker { margin: 0 0 0.6em; }
-  footer .sep { margin: 0 0.6em; color: var(--panel-border); }
-  /* The studio's mark, the same on every Blubalab site */
-  .studio-bar { display: flex; justify-content: center; padding: 16px 24px 0; }
-  .by-blubalab {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: #9aa3d6;
-    text-decoration: none;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .by-blubalab img { image-rendering: pixelated; display: block; }
-  .by-blubalab .m { width: 32px; height: 32px; }
-  .by-blubalab .w { width: 116px; height: 18px; } /* 58x9 at 2x */
-  .by-blubalab:hover { color: #ffcc28; }
-  footer .foot-mark { display: block; width: 48px; height: 48px; margin: 0 auto 12px; image-rendering: pixelated; }
 </style>
 </head>
 <body>
 
-<nav class="studio-bar">
-  <a class="by-blubalab" href="https://blubalab.com/">A game by <img class="m" src="img/blubalab/mark-32.png" alt=""><img class="w" src="img/blubalab/wordmark.png" alt="Blubalab"></a>
-</nav>
-
-<header>
-  <img src="img/logo.webp" alt="Light Merge">
-  <p class="tagline">Drop, merge, glow: grow one tiny Spark into a blazing Supernova.</p>
-  <a class="store" href="https://play.google.com/store/apps/details?id=com.blubalab.lightmerge">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play">
-  </a>
-  <p class="status">Free on Android</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://blubalab.com/"><img class="m" src="/img/blubalab/mark-32.png" width="32" height="32" alt=""><img class="w" src="/img/blubalab/wordmark.png" width="58" height="9" alt="Blubalab"></a>
+    <nav><a href="https://blubalab.com/#games">All games</a><a href="https://discord.gg/zZQFt7SgR9">Discord</a></nav>
+  </div>
 </header>
 
-<p class="intro">
-  Drop two of the same light into each other and watch them become something brighter.
-  Keep merging and the chain climbs: <strong>Spark, Mote, Wisp, Faelight, Crystal, Pulsar,
-  Comet, Moon, Mini Sun</strong>, and finally, if you can hold the board together long
-  enough, the <strong>Supernova</strong>. No timer, nothing to read. Just drop, merge, and
-  try to keep the pile below the line.
-</p>
+<main>
 
-<div class="gallery">
-  <img src="img/panel1.webp" alt="It all starts with one Spark">
-  <img src="img/panel2.webp" alt="One merge. Something new.">
-  <img src="img/panel3.webp" alt="The chain comes alive">
-  <img src="img/panel4.webp" alt="It never stops growing">
-  <img src="img/panel5.webp" alt="And then, a Moon rises">
-  <img src="img/panel6.webp" alt="One merge becomes a chain">
-  <img src="img/panel7.webp" alt="A Sun joins the sky">
-  <img src="img/panel8.webp" alt="How far will you go?">
-</div>
+  <div class="wrap hero">
+    <div>
+      <h1><img src="/img/wordmark.webp" width="1100" height="143" alt="Light Merge"></h1>
+      <p class="line">Drop, merge, glow: grow one tiny Spark into a blazing Supernova.</p>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.blubalab.lightmerge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a>
+      <p class="note">Free on Android</p>
+    </div>
 
-<div class="wrap features">
-  <div class="feature">
-    <h3>Every merge glows</h3>
-    <p>Light, sound, and a satisfying bit of camera shake on every merge. The bigger the
-    chain reaction, the bigger the payoff.</p>
+    <div class="clip">
+      <video src="/img/clip.mp4" poster="/img/poster.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Gameplay: two Mini Suns merge into a Supernova"></video>
+    </div>
+    <script>
+      // Reduced motion, or a browser that refuses to autoplay: the poster stays, with controls to play it by hand
+      (function (v) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          v.autoplay = false;
+          v.pause();
+          v.controls = true;
+        } else {
+          v.play().catch(function () { v.controls = true; });
+        }
+      })(document.querySelector('video'));
+    </script>
   </div>
-  <div class="feature">
-    <h3>A danger line that means it</h3>
-    <p>But a merciful continue when you cross it, because losing your whole board over one
-    bad drop isn't fun, it's just annoying.</p>
-  </div>
-  <div class="feature">
-    <h3>Something to work toward</h3>
-    <p>Charge your Energy Core with coins you earn and unlock a brand new Solar System each
-    time it's full: a whole new palette, backdrop, and chime for your chain.</p>
-  </div>
-  <div class="feature">
-    <h3>Respects your time and wallet</h3>
-    <p>Most ads are ones you choose to watch for a reward: a continue, a refill, a doubled
-    payout. One simple purchase removes them for good. Everything else is earned by playing.</p>
-  </div>
-</div>
 
-<footer>
-  <img class="foot-mark" src="img/blubalab/mark-32.png" alt="">
-  <p class="maker">A game by <a href="https://blubalab.com/">Blubalab</a>, a solo indie developer</p>
-  <a href="/privacy/">Privacy Policy</a>
-  <span class="sep">&middot;</span>
-  <a href="/terms/">Terms of Service</a>
-  <span class="sep">&middot;</span>
-  &copy; 2026 Blubalab
+  <section class="wrap chain">
+    <h2>From a Spark to a Supernova</h2>
+    <p>
+      Drop two of the same light into each other and watch them become something brighter.
+      Ten lights in all, if you can hold the board together long enough. No timer, nothing to
+      read. Just drop, merge, and try to keep the pile below the line.
+    </p>
+    <ol>
+      <li style="--n: 0"><img src="/img/light-1.webp" width="192" height="192" alt="">Spark</li>
+      <li style="--n: 1"><img src="/img/light-2.webp" width="192" height="192" alt="">Mote</li>
+      <li style="--n: 2"><img src="/img/light-3.webp" width="192" height="192" alt="">Wisp</li>
+      <li style="--n: 3"><img src="/img/light-4.webp" width="192" height="192" alt="">Faelight</li>
+      <li style="--n: 4"><img src="/img/light-5.webp" width="192" height="192" alt="">Crystal</li>
+      <li style="--n: 5"><img src="/img/light-6.webp" width="192" height="192" alt="">Pulsar</li>
+      <li style="--n: 6"><img src="/img/light-7.webp" width="192" height="192" alt="">Comet</li>
+      <li style="--n: 7"><img src="/img/light-8.webp" width="192" height="192" alt="">Moon</li>
+      <li style="--n: 8"><img src="/img/light-9.webp" width="192" height="192" alt="">Mini Sun</li>
+      <li style="--n: 9"><img src="/img/light-10.webp" width="192" height="192" alt="">Supernova</li>
+    </ol>
+  </section>
+
+  <div class="shots" tabindex="0" role="region" aria-label="Screenshots">
+    <img src="/img/shot-1.webp" width="720" height="1280" loading="lazy" alt="Chain reactions: one drop sets off a cascade">
+    <img src="/img/shot-2.webp" width="720" height="1280" loading="lazy" alt="Grow a Supernova: ten lights, from a Spark to a Supernova">
+    <img src="/img/shot-3.webp" width="720" height="1280" loading="lazy" alt="Drop and merge: two alike become one bigger light">
+    <img src="/img/shot-4.webp" width="720" height="1280" loading="lazy" alt="Don't overflow: keep the light below the line">
+    <img src="/img/shot-5.webp" width="720" height="1280" loading="lazy" alt="New Solar Systems: new skies, colours and chimes">
+    <img src="/img/shot-6.webp" width="720" height="1280" loading="lazy" alt="Relax, play offline: no timer, no rush">
+    <img src="/img/shot-7.webp" width="720" height="1280" loading="lazy" alt="How far can you go?">
+  </div>
+
+  <div class="wrap features">
+    <div>
+      <h3>Every merge glows</h3>
+      <p>Light, sound, and a satisfying bit of camera shake on every merge. The bigger the
+      chain reaction, the bigger the payoff.</p>
+    </div>
+    <div>
+      <h3>A danger line that means it</h3>
+      <p>But a merciful continue when you cross it, because losing your whole board over one
+      bad drop isn't fun, it's just annoying.</p>
+    </div>
+    <div>
+      <h3>Something to work toward</h3>
+      <p>Charge your Energy Core with coins you earn and unlock a brand new Solar System each
+      time it's full: a whole new palette, backdrop, and chime for your chain.</p>
+    </div>
+    <div>
+      <h3>Respects your time and wallet</h3>
+      <p>Most ads are ones you choose to watch for a reward: a continue, a refill, a doubled
+      payout. One simple purchase removes them for good. Everything else is earned by playing.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Blubalab</span>
+    <nav><a href="https://blubalab.com/">Made by Blubalab</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>
+  </div>
 </footer>
 
 </body>
